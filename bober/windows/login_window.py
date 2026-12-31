@@ -29,9 +29,7 @@ class LoginWindow(QDialog):
         self.password_edit = QLineEdit(self)
         self.password_edit.setEchoMode(QLineEdit.EchoMode.Password)
         self.save_username = QCheckBox(self)
-        self.save_username.setChecked(
-            True if self.settings.value("save_user") != "" else False
-        )
+        self.save_username.setChecked(self.settings.value("save_user") != "")
 
         self.confirm_button = QPushButton(
             QCoreApplication.translate("login", "Confirm"), self
