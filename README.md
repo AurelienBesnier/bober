@@ -5,7 +5,7 @@ Cross-platform iRODS gui
 
 ### Dependencies
 * Python >=3.9
-* PySide6 or PyQT6
+* PySide6
 * python-irodsclient
 * natsort
 
