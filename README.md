@@ -38,3 +38,7 @@ pip install -e .
 cd bober/
 python main.py
 ```
+or use the entry point
+```bash
+bober
+```
