@@ -2,14 +2,13 @@ import os
 import posixpath
 import traceback
 
+import irods.keywords as kw
 import natsort
 from irods.exception import (
+    CAT_NO_ACCESS_PERMISSION,
     CAT_NO_ROWS_FOUND,
     CollectionDoesNotExist,
-    CAT_NO_ACCESS_PERMISSION,
 )
-
-import irods.keywords as kw
 from qtpy.QtCore import QCoreApplication, QObject, QThread, Signal
 from qtpy.QtWidgets import QListWidgetItem
 
@@ -131,13 +130,15 @@ class DownloadThread(QThread):
                     for rep in obj.replicas:
                         opts = {kw.REPL_NUM_KW: rep.number}
                         try:
-                            glob.irods_session.data_objects.get(irods_path,
-                                                            self.folder, **opts)
+                            glob.irods_session.data_objects.get(
+                                irods_path, self.folder, **opts
+                            )
                         except Exception as e:
                             traceback.print_exc()
                             print(
-                                f"Could not open replica {rep} for object {irods_path}: " + str(
-                                    e))
+                                f"Could not open replica {rep} for object {irods_path}: "
+                                + str(e)
+                            )
                     self.progress_bar.setValue(1)
                 self.signals.workerMessage.emit(irods_path)
 

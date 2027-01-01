@@ -1,12 +1,12 @@
 from qtpy.QtCore import QCoreApplication, QSettings
-from qtpy.QtWidgets import QDialog, QFormLayout, QComboBox, QLabel, QPushButton
+from qtpy.QtWidgets import QComboBox, QDialog, QFormLayout, QLabel, QPushButton
 
 
 class UploadDialog(QDialog):
     def __init__(self, parent=None, list_replica=None):
         super().__init__(parent=parent)
         if list_replica is None:
-            list_replica = list()
+            list_replica = []
 
         self.settings = QSettings()
         default = str(self.settings.value("default_resc", defaultValue=""))
