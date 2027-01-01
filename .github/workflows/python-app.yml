@@ -42,7 +42,7 @@ jobs:
         --add-data=./assets/loading-anim.gif:bober/assets/ \
         --add-data=./assets/i18n:bober/assets/i18n
     - name: upload
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: Bober-build-${{ matrix.os }}
         path: bober/dist

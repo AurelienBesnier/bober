@@ -49,6 +49,7 @@ class Window(MainWindow):
         self.content = QWidget(self)
         self.content_layout = QVBoxLayout(self.content)
         self.toolbar = QToolBar(self)
+
         self.back_button = QPushButton(
             QCoreApplication.translate("window", "Back"), self
         )
@@ -57,6 +58,7 @@ class Window(MainWindow):
         )
         self.back_button.clicked.connect(self.back_folder)
         self.back_button.setShortcut(QKeySequence.StandardKey.Back)
+
         self.search_bar = QLineEdit(self)
         self.search_bar.setPlaceholderText(
             QCoreApplication.translate("window", "Filter...")
@@ -64,8 +66,18 @@ class Window(MainWindow):
         self.search_bar.textChanged.connect(
             lambda: self.change_filter(self.search_bar.text())
         )
+
+        self.path_edit = QLineEdit(self)
+        self.path_edit.setPlaceholderText(
+            QCoreApplication.translate("window", "Path...")
+        )
+        self.path_edit.returnPressed.connect(
+            lambda: self.path_entered()
+        )
+
         self.tab_widget = QTabWidget(self)
         self.toolbar.addWidget(self.back_button)
+        self.toolbar.addWidget(self.path_edit)
         self.toolbar.addWidget(self.search_bar)
         self.change_layout = QHBoxLayout()
         self.change_lbl = QLabel()
@@ -135,6 +147,12 @@ class Window(MainWindow):
     def filter(text, keywords):
         return text in keywords
 
+    def path_entered(self):
+        typed = self.path_edit.text()
+        new_path = typed if typed.endswith(posixpath.sep) else typed + posixpath.sep
+        self.path = posixpath.dirname(new_path)
+        self.change_folder()
+
     def back_folder(self):
         if self.path:
             self.path = posixpath.dirname(self.path)
@@ -177,6 +195,7 @@ class Window(MainWindow):
 
     def change_folder(self):
         self.set_status_bar_message(self.path)
+        self.path_edit.setText(self.path)
         self.list_widget.clear()
         self.details.clear()
         thread = ChangeFolderThread(
@@ -463,5 +482,5 @@ class Window(MainWindow):
     def keyPressEvent(self, event, **kwargs):
         if event.key() == Qt.Key.Key_F5:
             self.change_folder()
-        if event.key() == Qt.Key.Key_Return:
+        if event.key() == Qt.Key.Key_O:
             self.on_double_click(self.list_widget.currentItem())
